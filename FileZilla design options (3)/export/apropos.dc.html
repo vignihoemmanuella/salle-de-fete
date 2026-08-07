@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; text-wrap: pretty; font-family: 'Jost', sans-serif; background: #fdf3f0; color: #221f1a; }
+    a { text-decoration: none; }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</helmet>
+
+<nav style="position:sticky;top:0;z-index:100;background:#fdf1f4;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,5vw,64px);flex-wrap:wrap;gap:14px;box-shadow:0 1px 0 rgba(22,48,31,0.08)">
+  <a href="index.dc.html" style="display:flex;align-items:center;gap:10px">
+    <img src="assets/logo.png" alt="Résidence St Roger" style="height:64px;width:auto">
+  </a>
+  <button onClick="{{ toggleMenu }}" style="{{ burgerStyle }}"><i class="ph-duotone ph-list" style="{{ menuIconDisplay }}"></i><i class="ph-duotone ph-x" style="{{ closeIconDisplay }}"></i></button>
+  <div style="{{ navRowStyle }}">
+    <a href="index.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">Accueil</a>
+    <a href="salle.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">Salle de fête</a>
+    <a href="galerie.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">Galerie</a>
+    <a href="apropos.dc.html" style="color:#a3821d;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1.5px solid #c9a227;padding-bottom:4px;">À propos</a>
+    <a href="contact.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">Contact</a>
+    <a href="reservation.dc.html" style="background:#8c3450;color:#fdf1f4;padding:10px 20px;border-radius:20px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase" style-hover="background:#a3821d">Réserver</a>
+    <a href="https://wa.me/2290153189744" target="_blank" rel="noopener" style="border:1.5px solid #8c3450;color:#8c3450;padding:9px 18px;border-radius:20px;font-size:13px;letter-spacing:0.04em;display:inline-flex;align-items:center;gap:6px" style-hover="background:#8c3450;color:#fdf1f4"><i class="ph-duotone ph-whatsapp-logo"></i> WhatsApp</a>
+  </div>
+</nav>
+
+<section style="position:relative;height:64vh;min-height:420px;overflow:hidden;background-image:url('assets/new-10.jpg');background-size:cover;background-position:center 30%">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(10,10,8,0.7) 10%, rgba(10,10,8,0.15) 65%)"></div>
+  <div style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+    <span style="color:#e4c874;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;animation:heroIn 0.8s ease-out both">À propos</span>
+    <h1 style="font-family:'Playfair Display',serif;color:#fdf3f0;font-size:clamp(32px,5vw,50px);line-height:1.15;margin:14px 0 0;max-width:14ch;animation:heroIn 0.9s ease-out 0.15s both">Un cadre inoubliable pour votre événement</h1>
+    <p style="color:#e4ddc9;font-size:16px;line-height:1.7;max-width:46ch;margin:16px 0 0;animation:heroIn 0.9s ease-out 0.25s both">Saint Roger accueille vos mariages, baptêmes et cérémonies à Cotonou, avec le soin et l'élégance qu'ils méritent.</p>
+    <a href="reservation.dc.html" style="margin-top:26px;width:fit-content;background:#c9a227;color:#3a2110;padding:14px 28px;border-radius:2px;font-size:13px;letter-spacing:0.05em;text-transform:uppercase;animation:heroIn 0.9s ease-out 0.35s both" style-hover="background:#e4c874">Prendre rendez-vous</a>
+  </div>
+</section>
+
+<section data-reveal="true" style="opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;background:#fdf3f0;padding:72px clamp(20px,5vw,64px)">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center">
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:14px">
+      <image-slot id="apropos-portrait" shape="rect" placeholder="Photo de la salle" style="width:100%;height:100%;border-radius:2px" src="assets/new-1.jpg"></image-slot>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <image-slot id="apropos-detail-1" shape="rect" placeholder="Photo" style="width:100%;aspect-ratio:4/3;border-radius:2px" src="assets/new-9.jpg"></image-slot>
+        <image-slot id="apropos-detail-2" shape="rect" placeholder="Photo" style="width:100%;aspect-ratio:4/3;border-radius:2px" src="assets/new-11.jpg"></image-slot>
+      </div>
+    </div>
+    <div>
+      <span style="color:#a3821d;font-size:13px;letter-spacing:0.1em;text-transform:uppercase">Notre vision</span>
+      <h2 style="font-family:'Playfair Display',serif;font-size:30px;margin:14px 0 0;line-height:1.25">Le jour le plus mémorable de votre vie</h2>
+      <p style="font-size:15.5px;line-height:1.8;color:#4a463a;margin:18px 0 0">Saint Roger est né d'une conviction simple : chaque mariage, chaque anniversaire, chaque cérémonie mérite un cadre à la hauteur de l'événement. Un espace pensé dans le détail, pour que vos invités se sentent accueillis dès leur arrivée.</p>
+      <p style="font-size:15.5px;line-height:1.8;color:#4a463a;margin:14px 0 0">Ici, chaque famille trouve un lieu où organiser sereinement, sans compromis sur la qualité de l'accueil.</p>
+      <a href="contact.dc.html" style="display:inline-block;margin-top:24px;background:#8c3450;color:#fdf3f0;padding:13px 26px;border-radius:2px;font-size:13px;letter-spacing:0.05em;text-transform:uppercase" style-hover="background:#a3821d">Prendre contact</a>
+    </div>
+  </div>
+</section>
+
+<section data-reveal="true" style="opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;background:#fff;padding:72px clamp(20px,5vw,64px)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:44px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin:0;position:relative;display:inline-block">Notre engagement</h2>
+      <div style="width:60px;height:2px;background:#c9a227;margin:14px auto 0"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+      <div style="border:1px solid #f0e2e6;border-radius:2px;overflow:hidden;transition:box-shadow .3s ease,transform .3s ease" style-hover="box-shadow:0 16px 32px rgba(140,52,80,0.14);transform:translateY(-4px)">
+        <image-slot id="serv-1" shape="rect" placeholder="Photo" style="width:100%;aspect-ratio:4/3" src="assets/new-2.jpg"></image-slot>
+        <div style="padding:22px">
+          <h4 style="font-family:'Playfair Display',serif;font-size:18px;margin:0 0 8px">Salle de fête</h4>
+          <p style="font-size:14px;line-height:1.6;color:#6b6656;margin:0">Un espace modulable pour vos mariages, baptêmes et anniversaires.</p>
+        </div>
+      </div>
+      <div style="border:1px solid #f0e2e6;border-radius:2px;overflow:hidden;transition:box-shadow .3s ease,transform .3s ease" style-hover="box-shadow:0 16px 32px rgba(140,52,80,0.14);transform:translateY(-4px)">
+        <image-slot id="serv-2" shape="rect" placeholder="Photo" style="width:100%;aspect-ratio:4/3" src="assets/new-3.jpg"></image-slot>
+        <div style="padding:22px">
+          <h4 style="font-family:'Playfair Display',serif;font-size:18px;margin:0 0 8px">Décoration</h4>
+          <p style="font-size:14px;line-height:1.6;color:#6b6656;margin:0">Un cadre déjà élégant, prêt à accueillir votre thème et vos couleurs.</p>
+        </div>
+      </div>
+      <div style="border:1px solid #f0e2e6;border-radius:2px;overflow:hidden;transition:box-shadow .3s ease,transform .3s ease" style-hover="box-shadow:0 16px 32px rgba(140,52,80,0.14);transform:translateY(-4px)">
+        <image-slot id="serv-3" shape="rect" placeholder="Photo" style="width:100%;aspect-ratio:4/3" src="assets/new-4.jpg"></image-slot>
+        <div style="padding:22px">
+          <h4 style="font-family:'Playfair Display',serif;font-size:18px;margin:0 0 8px">Accueil &amp; service</h4>
+          <p style="font-size:14px;line-height:1.6;color:#6b6656;margin:0">Une équipe attentive du premier contact jusqu'à la fin de l'événement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-reveal="true" style="opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;position:relative;height:56vh;min-height:360px;overflow:hidden;margin-top:8px">
+  <image-slot id="apropos-luxe" shape="rect" placeholder="Photo de la salle" style="width:100%;height:100%" src="assets/new-8.jpg"></image-slot>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,10,8,0.1), rgba(10,10,8,0.35));display:flex;align-items:center;justify-content:center;pointer-events:none">
+    <div style="pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <a href="https://wa.me/2290153189744" target="_blank" rel="noopener" style="width:64px;height:64px;border-radius:50%;background:rgba(253,243,240,0.92);display:flex;align-items:center;justify-content:center;color:#8c3450;font-size:24px" style-hover="background:#fdf3f0">
+        <i class="ph-duotone ph-whatsapp-logo"></i>
+      </a>
+      <span style="color:#fdf3f0;font-size:13px;letter-spacing:0.05em;text-transform:uppercase">Contactez-nous</span>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#9c4a61;padding:48px clamp(20px,5vw,64px) 24px">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:28px;border-bottom:1px solid rgba(247,242,231,0.12)">
+    <div>
+      <span style="font-family:'Playfair Display',serif;color:#f3ede0;font-size:18px;letter-spacing:0.04em">Saint Roger</span>
+      <p style="color:#9a9481;font-size:13.5px;line-height:1.7;margin:10px 0 0;max-width:36ch">Salle de fête à Cotonou.</p>
+    </div>
+    <div>
+      <p style="color:#c9a227;font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px">Navigation</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="salle.dc.html" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">Salle de fête</a>
+        <a href="galerie.dc.html" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">Galerie</a>
+        <a href="apropos.dc.html" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">À propos</a>
+      </div>
+    </div>
+    <div>
+      <p style="color:#c9a227;font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px">Contact</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="contact.dc.html" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">Cotonou, Bénin</a>
+        <a href="https://wa.me/2290153189744" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">+229 01 53 18 97 44</a>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:18px;margin-top:20px">
+    <a href="https://wa.me/2290153189744" target="_blank" rel="noopener" style="color:#e4c874;font-size:20px" style-hover="color:#fdf3f0"><i class="ph-duotone ph-whatsapp-logo"></i></a>
+    <a href="#" target="_blank" rel="noopener" style="color:#e4c874;font-size:20px" style-hover="color:#fdf3f0"><i class="ph-duotone ph-facebook-logo"></i></a>
+    <a href="#" target="_blank" rel="noopener" style="color:#e4c874;font-size:20px" style-hover="color:#fdf3f0"><i class="ph-duotone ph-instagram-logo"></i></a>
+  </div>
+  <p style="color:#726d5c;font-size:12px;max-width:1200px;margin:14px auto 0">© Saint Roger, Cotonou.</p>
+</footer>
+
+<div id="lightbox" style="position:fixed;inset:0;background:rgba(10,8,8,0.92);display:none;align-items:center;justify-content:center;z-index:999;padding:32px;cursor:zoom-out">
+  <img id="lightbox-img" style="max-width:92vw;max-height:88vh;object-fit:contain;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+  <button id="lightbox-close" style="position:absolute;top:20px;right:28px;background:none;border:0;color:#fdf3f0;font-size:34px;cursor:pointer;line-height:1">&times;</button>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false, isMobile: false };
+  componentDidMount() {
+    const mq = window.matchMedia('(max-width:1080px)');
+    const syncMobile = () => this.setState({ isMobile: mq.matches });
+    syncMobile();
+    mq.addEventListener('change', syncMobile);
+    document.querySelectorAll('image-slot').forEach((slot) => {
+      if (slot.closest('nav')) return;
+      slot.style.cursor = 'zoom-in';
+      slot.addEventListener('click', () => {
+        const img = slot.shadowRoot && slot.shadowRoot.querySelector('img[part="image"]');
+        if (img && img.src) {
+          document.getElementById('lightbox-img').src = img.src;
+          document.getElementById('lightbox').style.display = 'flex';
+        }
+      });
+    });
+    const lb = document.getElementById('lightbox');
+    if (lb) {
+      lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lightbox-close') lb.style.display = 'none'; });
+      document.getElementById('lightbox-close').addEventListener('click', () => lb.style.display = 'none');
+    }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('[data-reveal]').forEach((el) => obs.observe(el));
+  }
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  renderVals() {
+    const isMobile = this.state.isMobile;
+    const menuOpen = this.state.menuOpen;
+    const navRowStyle = isMobile
+      ? 'display:' + (menuOpen ? 'flex' : 'none') + ';flex-direction:column;align-items:flex-start;gap:18px;position:absolute;top:100%;left:0;right:0;background:#fdf1f4;padding:22px clamp(20px,5vw,64px);box-shadow:0 12px 24px rgba(0,0,0,0.14);z-index:60'
+      : 'display:flex;align-items:center;gap:20px;flex-wrap:nowrap';
+    const burgerStyle = isMobile
+      ? 'display:flex;align-items:center;background:none;border:0;font-size:26px;color:#8c3450;cursor:pointer;padding:4px'
+      : 'display:none';
+    const menuIconDisplay = menuOpen ? 'display:none' : 'display:inline';
+    const closeIconDisplay = menuOpen ? 'display:inline' : 'display:none';
+    return { navRowStyle, burgerStyle, menuIconDisplay, closeIconDisplay, toggleMenu: this.toggleMenu };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+  <style>
+    body { margin: 0; text-wrap: pretty; font-family: 'Jost', sans-serif; background: #fdf3f0; color: #221f1a; }
+    a { text-decoration: none; }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</helmet>
+
+<nav style="position:sticky;top:0;z-index:100;background:#fdf1f4;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,5vw,64px);flex-wrap:wrap;gap:14px;box-shadow:0 1px 0 rgba(22,48,31,0.08)">
+  <a href="index.dc.html" style="display:flex;align-items:center;gap:10px">
+    <img src="assets/logo.png" alt="Résidence St Roger" style="height:64px;width:auto">
+  </a>
+  <button onClick="{{ toggleMenu }}" style="{{ burgerStyle }}"><i class="ph-duotone ph-list" style="{{ menuIconDisplay }}"></i><i class="ph-duotone ph-x" style="{{ closeIconDisplay }}"></i></button>
+  <div style="{{ navRowStyle }}">
+    <a href="index.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">Accueil</a>
+    <a href="salle.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">Salle de fête</a>
+    <a href="galerie.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">Galerie</a>
+    <a href="apropos.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">À propos</a>
+    <a href="contact.dc.html" style="color:#8c3450;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;" style-hover="color:#a3821d">Contact</a>
+    <a href="reservation.dc.html" style="background:#8c3450;color:#fdf1f4;padding:10px 20px;border-radius:20px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase" style-hover="background:#a3821d">Réserver</a>
+    <a href="https://wa.me/2290153189744" target="_blank" rel="noopener" style="border:1.5px solid #8c3450;color:#8c3450;padding:9px 18px;border-radius:20px;font-size:13px;letter-spacing:0.04em;display:inline-flex;align-items:center;gap:6px" style-hover="background:#8c3450;color:#fdf1f4"><i class="ph-duotone ph-whatsapp-logo"></i> WhatsApp</a>
+  </div>
+</nav>
+
+<section style="background:#8c3450;padding:56px clamp(20px,5vw,64px) 48px">
+  <div style="max-width:1200px;margin:0 auto">
+    <span style="color:#c9a227;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;animation:heroIn 0.8s ease-out both">Réservation</span>
+    <h1 style="font-family:'Playfair Display',serif;color:#fdf3f0;font-size:clamp(32px,4.5vw,44px);margin:14px 0 0;animation:heroIn 0.9s ease-out 0.15s both">Planifiez votre événement</h1>
+    <p style="color:#c8c2ae;font-size:15.5px;line-height:1.7;max-width:56ch;margin:14px 0 0;animation:heroIn 0.9s ease-out 0.25s both">Remplissez les quelques étapes ci-dessous&nbsp;: votre demande nous arrive directement sur WhatsApp, prête à être confirmée.</p>
+  </div>
+</section>
+
+<section style="max-width:720px;margin:0 auto;padding:40px clamp(20px,5vw,24px) 80px">
+  <div style="display:flex;justify-content:space-between;margin-bottom:32px">
+    <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1">
+        <div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:background .3s ease,color .3s ease;background:{{ s.bg }};color:{{ s.color }}">{{ s.num }}</div>
+        <span style="font-size:11.5px;letter-spacing:0.04em;text-transform:uppercase;color:{{ s.labelColor }};text-align:center">{{ s.label }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e6ddc5;border-radius:2px;padding:36px clamp(24px,4vw,40px)">
+
+    <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:0 0 22px">Vos dates</h3>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#8b8570">Date de l'événement</span><input type="date" value="{{ eventDate }}" onChange="{{ onEventDate }}" style="border:1px solid #e6ddc5;border-radius:2px;padding:11px;font-size:14px;font-family:'Jost',sans-serif;color:#221f1a"></label>
+        <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#8b8570">Créneau souhaité</span><select value="{{ slot }}" onChange="{{ onSlot }}" style="border:1px solid #e6ddc5;border-radius:2px;padding:11px;font-size:14px;font-family:'Jost',sans-serif;color:#221f1a"><option value="Journée">Journée (8h – 18h)</option><option value="Soirée">Soirée (18h – 00h)</option><option value="Week-end complet">Week-end complet</option></select></label>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:0 0 22px">Votre événement</h3>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#8b8570">Type d'événement</span><select value="{{ eventType }}" onChange="{{ onEventType }}" style="border:1px solid #e6ddc5;border-radius:2px;padding:11px;font-size:14px;font-family:'Jost',sans-serif;color:#221f1a"><option value="Mariage">Mariage</option><option value="Anniversaire">Anniversaire</option><option value="Baptême">Baptême</option><option value="Autre cérémonie">Autre cérémonie</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#8b8570">Nombre d'invités</span><select value="{{ guests }}" onChange="{{ onGuests }}" style="border:1px solid #e6ddc5;border-radius:2px;padding:11px;font-size:14px;font-family:'Jost',sans-serif;color:#221f1a"><option value="Moins de 50">Moins de 50</option><option value="50 à 150">50 à 150</option><option value="150 à 300">150 à 300</option><option value="Plus de 300">Plus de 300</option></select></label>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:0 0 22px">Vos informations</h3>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#8b8570">Nom complet</span><input type="text" value="{{ name }}" onChange="{{ onName }}" style="border:1px solid #e6ddc5;border-radius:2px;padding:11px;font-size:14px;font-family:'Jost',sans-serif;color:#221f1a"></label>
+        <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#8b8570">Téléphone</span><input type="tel" value="{{ phone }}" onChange="{{ onPhone }}" style="border:1px solid #e6ddc5;border-radius:2px;padding:11px;font-size:14px;font-family:'Jost',sans-serif;color:#221f1a"></label>
+        <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#8b8570">Demandes particulières (facultatif)</span><textarea rows="3" value="{{ notes }}" onChange="{{ onNotes }}" style="border:1px solid #e6ddc5;border-radius:2px;padding:11px;font-size:14px;font-family:'Jost',sans-serif;color:#221f1a;resize:vertical"></textarea></label>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:0 0 22px">Récapitulatif</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:14.5px">
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px dotted #d8cfae"><span style="color:#8b8570">Date</span><span>{{ eventDate }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px dotted #d8cfae"><span style="color:#8b8570">Créneau</span><span>{{ slot }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px dotted #d8cfae"><span style="color:#8b8570">Type d'événement</span><span>{{ eventType }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px dotted #d8cfae"><span style="color:#8b8570">Invités</span><span>{{ guests }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px dotted #d8cfae"><span style="color:#8b8570">Nom</span><span>{{ name }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px dotted #d8cfae"><span style="color:#8b8570">Téléphone</span><span>{{ phone }}</span></div>
+      </div>
+      <p style="font-size:13px;color:#8b8570;margin:16px 0 0">En cliquant ci-dessous, ce récapitulatif s'ouvre dans WhatsApp — il ne vous reste qu'à l'envoyer pour confirmer votre demande.</p>
+    </sc-if>
+
+    <div style="display:flex;justify-content:space-between;margin-top:32px">
+      <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ back }}" style="background:none;border:1px solid #8c3450;color:#8c3450;padding:12px 24px;border-radius:2px;font-size:13px;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer" style-hover="background:#fdf1f4">Retour</button>
+      </sc-if>
+      <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#c9a227;color:#8c3450;padding:12px 26px;border-radius:2px;font-size:13px;letter-spacing:0.05em;text-transform:uppercase" style-hover="background:#e4c874"><i class="ph-duotone ph-whatsapp-logo"></i> Envoyer sur WhatsApp</a>
+      </sc-if>
+      <sc-if value="{{ canNext }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ next }}" style="margin-left:auto;background:#8c3450;color:#fdf1f4;padding:12px 26px;border-radius:2px;font-size:13px;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer" style-hover="background:#a3821d">Continuer</button>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#9c4a61;padding:48px clamp(20px,5vw,64px) 24px">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:28px;border-bottom:1px solid rgba(247,242,231,0.12)">
+    <div>
+      <span style="font-family:'Playfair Display',serif;color:#f3ede0;font-size:18px;letter-spacing:0.04em">Saint Roger</span>
+      <p style="color:#9a9481;font-size:13.5px;line-height:1.7;margin:10px 0 0;max-width:36ch">Salle de fête à Cotonou.</p>
+    </div>
+    <div>
+      <p style="color:#c9a227;font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px">Navigation</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="salle.dc.html" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">Salle de fête</a>
+        <a href="galerie.dc.html" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">Galerie</a>
+        <a href="apropos.dc.html" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">À propos</a>
+      </div>
+    </div>
+    <div>
+      <p style="color:#c9a227;font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px">Contact</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="contact.dc.html" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">Cotonou, Bénin</a>
+        <a href="https://wa.me/2290153189744" style="color:#c8c2ae;font-size:13.5px" style-hover="color:#e4c874">+229 01 53 18 97 44</a>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:18px;margin-top:20px">
+    <a href="https://wa.me/2290153189744" target="_blank" rel="noopener" style="color:#e4c874;font-size:20px" style-hover="color:#fdf3f0"><i class="ph-duotone ph-whatsapp-logo"></i></a>
+    <a href="#" target="_blank" rel="noopener" style="color:#e4c874;font-size:20px" style-hover="color:#fdf3f0"><i class="ph-duotone ph-facebook-logo"></i></a>
+    <a href="#" target="_blank" rel="noopener" style="color:#e4c874;font-size:20px" style-hover="color:#fdf3f0"><i class="ph-duotone ph-instagram-logo"></i></a>
+  </div>
+  <p style="color:#726d5c;font-size:12px;max-width:1200px;margin:14px auto 0">© Saint Roger, Cotonou.</p>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false, isMobile: false,
+    step: 1,
+    eventDate: '',
+    slot: 'Journée',
+    eventType: 'Mariage',
+    guests: 'Moins de 50',
+    name: '',
+    phone: '',
+    notes: ''
+  };
+
+  componentDidMount() {
+    const mq = window.matchMedia('(max-width:1080px)');
+    const syncMobile = () => this.setState({ isMobile: mq.matches });
+    syncMobile();
+    mq.addEventListener('change', syncMobile);
+  }
+
+  next = () => this.setState(s => ({ step: Math.min(4, s.step + 1) }));
+  back = () => this.setState(s => ({ step: Math.max(1, s.step - 1) }));
+
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  renderVals() {
+
+    const isMobile = this.state.isMobile;
+    const menuOpen = this.state.menuOpen;
+    const navRowStyle = isMobile
+      ? 'display:' + (menuOpen ? 'flex' : 'none') + ';flex-direction:column;align-items:flex-start;gap:18px;position:absolute;top:100%;left:0;right:0;background:#fdf1f4;padding:22px clamp(20px,5vw,64px);box-shadow:0 12px 24px rgba(0,0,0,0.14);z-index:60'
+      : 'display:flex;align-items:center;gap:20px;flex-wrap:nowrap';
+    const burgerStyle = isMobile
+      ? 'display:flex;align-items:center;background:none;border:0;font-size:26px;color:#8c3450;cursor:pointer;padding:4px'
+      : 'display:none';
+    const menuIconDisplay = menuOpen ? 'display:none' : 'display:inline';
+    const closeIconDisplay = menuOpen ? 'display:inline' : 'display:none';
+    const s = this.state;
+    const stepLabels = ['Dates', 'Événement', 'Vos infos', 'Récapitulatif'];
+    const steps = stepLabels.map((label, i) => {
+      const num = i + 1;
+      const active = num <= s.step;
+      return { num,
+        label,
+        bg: active ? '#8c3450' : '#f0e6e9',
+        color: active ? '#fdf3f0' : '#8b8570',
+        labelColor: num === s.step ? '#8c3450' : '#8b8570', navRowStyle, burgerStyle, menuIconDisplay, closeIconDisplay, toggleMenu: this.toggleMenu };
+    });
+
+    const message = `Bonjour, je souhaite réserver la salle Saint Roger.
+Date : ${s.eventDate || '-'}
+Créneau : ${s.slot}
+Type d'événement : ${s.eventType}
+Invités : ${s.guests}
+Nom : ${s.name}
+Téléphone : ${s.phone}
+${s.notes ? 'Demandes : ' + s.notes : ''}`;
+
+    return {
+      steps,
+      isStep1: s.step === 1,
+      isStep2: s.step === 2,
+      isStep3: s.step === 3,
+      isStep4: s.step === 4,
+      canBack: s.step > 1,
+      canNext: s.step < 4,
+      eventDate: s.eventDate,
+      slot: s.slot,
+      eventType: s.eventType,
+      guests: s.guests,
+      name: s.name,
+      phone: s.phone,
+      notes: s.notes,
+      onEventDate: (e) => this.setState({ eventDate: e.target.value }),
+      onSlot: (e) => this.setState({ slot: e.target.value }),
+      onEventType: (e) => this.setState({ eventType: e.target.value }),
+      onGuests: (e) => this.setState({ guests: e.target.value }),
+      onName: (e) => this.setState({ name: e.target.value }),
+      onPhone: (e) => this.setState({ phone: e.target.value }),
+      onNotes: (e) => this.setState({ notes: e.target.value }),
+      next: this.next,
+      back: this.back,
+      waLink: `https://wa.me/2290153189744?text=${encodeURIComponent(message)}`
+    };
+  }
+}
+
+</script>
+</body>
+</html>
